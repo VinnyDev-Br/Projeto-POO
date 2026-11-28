@@ -1,8 +1,4 @@
-### `README.md`
 
-Instruções incluídas na raiz do projeto para importar, executar e repetir os testes no Eclipse.
-
-````markdown
 # MyClass
 
 Diário de classe para um professor. Projeto Java do Eclipse com Swing, configuração de código-fonte Java 8 e codificação UTF-8. O cadastro inicia vazio.
@@ -48,7 +44,7 @@ Em **src/teste**, execute **TestesMyClass.java** e **TestesSwing.java** com **Ru
 | Frequência e exportação | RegistroFrequencia, FichaFrequencia, ServicoFrequencia, PainelFrequencia, PainelRelatorio e ExportadorCsv |
 
 A janela principal monta os três serviços com a mesma sessão. RelatorioAcademico fornece os valores formatados consumidos pela tela de relatório e pela exportação.
-````
+
 
 <a id="rastreio-d"></a>
 
