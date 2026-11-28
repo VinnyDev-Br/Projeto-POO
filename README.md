@@ -1,3 +1,8 @@
+### `README.md`
+
+Instruções incluídas na raiz do projeto para importar, executar e repetir os testes no Eclipse.
+
+````markdown
 # MyClass
 
 Diário de classe para um professor. Projeto Java do Eclipse com Swing, configuração de código-fonte Java 8 e codificação UTF-8. O cadastro inicia vazio.
@@ -43,3 +48,26 @@ Em **src/teste**, execute **TestesMyClass.java** e **TestesSwing.java** com **Ru
 | Frequência e exportação | RegistroFrequencia, FichaFrequencia, ServicoFrequencia, PainelFrequencia, PainelRelatorio e ExportadorCsv |
 
 A janela principal monta os três serviços com a mesma sessão. RelatorioAcademico fornece os valores formatados consumidos pela tela de relatório e pela exportação.
+````
+
+<a id="rastreio-d"></a>
+
+### Rastreabilidade ao fim da etapa D
+
+A suíte de modelo, serviços e arquivos e a suíte de painéis Swing foram executadas com sucesso. Reabertura em outra JVM também foi verificada com exclusão prévia da última matrícula.
+
+| Nº | Requisito | Estado | Classe e método ou trabalho previsto |
+|---|---|---|---|
+| 1 | Herança | Atendido | Aluno e Professor estendem Pessoa. |
+| 2 | Classe e método abstratos | Atendido | Pessoa e Pessoa.getPapel(). |
+| 3 | Sobrescrita | Atendido | Aluno.toString(), equals(), hashCode() e getPapel(). Professor.getPapel() também sobrescreve a declaração abstrata. |
+| 4 | Sobrecarga de métodos | Atendido | ServicoAlunos.buscarAluno(int), buscarAluno(String) e buscarAluno(String, String). FichaFrequencia.registrarFrequencia(boolean), registrarFrequencia(boolean, LocalDate) e registrarFrequencia(boolean, LocalDate, String). |
+| 5 | Construtores | Atendido | Professor(), Professor(String) e Professor(String, String). Aluno(String) e Aluno(String, String). |
+| 6 | Encapsulamento e validação | Atendido | Pessoa.setNome(), Boletim.setNota() e FichaFrequencia.setPercentual(). A matrícula é final e o percentual é atualizado dentro da ficha. |
+| 7 | Atributo de classe | Atendido | Aluno.proximaMatricula e Aluno(String, String). DadosAcademicos.guardar() conserva a próxima matrícula e restaurarContador() retoma a sequência. |
+| 8 | Polimorfismo | Atendido | ServicoAlunos.listarParticipantes() devolve ArrayList&lt;Pessoa&gt;. TelaPrincipal.mostrarParticipantes() chama pessoa.getPapel() para professor e alunos. |
+| 9 | Vetor e coleções | Atendido | Boletim.notas é um vetor. DadosAcademicos.guardar()/consultar() usam HashMap&lt;Integer, Aluno&gt;. FichaFrequencia.getRegistros() devolve um ArrayList. |
+| 10 | Interface gráfica Swing | Atendido | Main.main(), TelaPrincipal e seu menu(), TelaUtil.tabela()/avisar(), os quatro painéis e seus botões de ação. |
+| 11 | Exceções personalizadas e tratamento | Atendido | SessaoAcademica.buscar() e Boletim.setNota() lançam as exceções. ArquivoDados.carregar()/salvar() tratam E/S. PainelAlunos.buscar() e PainelNotas.salvar() apresentam as mensagens. |
+| 12 | Manipulação de arquivos | Atendido | ArquivoDados.carregar()/salvar(), Main.main() na abertura e SessaoAcademica.confirmar() em cada alteração. PainelRelatorio.exportarPara() chama ExportadorCsv.exportar(). |
+| 13 | Interface Java — extra | Atendido | Boletim implements Calculavel implementa calcularMedia(). ArquivoDados implementa o contrato adicional GravadorDados.salvar(). |
