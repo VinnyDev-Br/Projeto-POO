@@ -1,23 +1,29 @@
 package modelo;
 
+import java.time.Year;
+
 public class Aluno extends Pessoa implements Exportavel {
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 2L;
 
     private static int contadorMatricula = 1;
 
-    private int matricula;
-    private String email;
     private String curso;
+    private int matricula;
 
-    public Aluno(String nome) {
-        this(nome, "", "");
+    public Aluno(String nome, String email) {
+        this(nome, email, null);
     }
 
     public Aluno(String nome, String email, String curso) {
-        super(nome);
-        setEmail(email);
+        super(nome, email);
         setCurso(curso);
-        this.matricula = contadorMatricula++;
+        gerarMatricula();
+    }
+
+    private void gerarMatricula() {
+        int ano = Year.now().getValue();
+        this.matricula = Integer.parseInt("" + ano + contadorMatricula);
+        contadorMatricula++;
     }
 
     public static int getContador() {
@@ -32,24 +38,16 @@ public class Aluno extends Pessoa implements Exportavel {
         return matricula;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        String e = (email == null) ? "" : email.trim();
-        if (!e.isEmpty() && (!e.contains("@") || e.startsWith("@") || e.endsWith("@"))) {
-            throw new IllegalArgumentException("E-mail inválido: " + e);
-        }
-        this.email = e;
-    }
-
     public String getCurso() {
         return curso;
     }
 
     public void setCurso(String curso) {
-        this.curso = (curso == null) ? "" : curso.trim();
+        if (curso == null || curso.trim().isEmpty()) {
+            this.curso = "None";
+        } else {
+            this.curso = curso.trim();
+        }
     }
 
     @Override
@@ -60,7 +58,7 @@ public class Aluno extends Pessoa implements Exportavel {
     @Override
     public String paraLinhaCSV() {
         return matricula + ";" + Exportavel.limpar(getNome()) + ";"
-                + Exportavel.limpar(email) + ";" + Exportavel.limpar(curso);
+                + Exportavel.limpar(getEmail()) + ";" + Exportavel.limpar(curso);
     }
 
     @Override
@@ -73,6 +71,11 @@ public class Aluno extends Pessoa implements Exportavel {
     @Override
     public int hashCode() {
         return Integer.hashCode(matricula);
+    }
+
+    public String detalhes() {
+        return String.format("Papel: %s%nNome: %s%nEmail: %s%nCurso: %s%nMatrícula: %d%n",
+                getPapel(), getNome(), getEmail(), curso, matricula);
     }
 
     @Override

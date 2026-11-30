@@ -23,7 +23,7 @@ public class SistemaContas {
         return professores.size();
     }
 
-    public Professor cadastrar(String nome, String login, String senha)
+    public Professor cadastrar(String nome, String email, String login, String senha)
             throws DadosInvalidosException, LoginDuplicadoException {
         String l = (login == null) ? "" : login.trim().toLowerCase();
         if (!l.matches("[a-z0-9_]{3,20}")) {
@@ -38,7 +38,7 @@ public class SistemaContas {
         }
         Professor p;
         try {
-            p = new Professor(nome, l, senha);
+            p = new Professor(nome, email, l, senha);
         } catch (IllegalArgumentException e) {
             throw new DadosInvalidosException(e.getMessage());
         }

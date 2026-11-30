@@ -5,13 +5,13 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public class Professor extends Pessoa {
-    private static final long serialVersionUID = 2L;
+    private static final long serialVersionUID = 3L;
 
     private String login;
     private String senhaHash;
 
-    public Professor(String nome, String login, String senha) {
-        super(nome);
+    public Professor(String nome, String email, String login, String senha) {
+        super(nome, email);
         this.login = login;
         this.senhaHash = gerarHash(senha);
     }
@@ -41,5 +41,10 @@ public class Professor extends Pessoa {
     @Override
     public String getPapel() {
         return "Professor";
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Papel: %s%nNome: %s%nEmail: %s%n", getPapel(), getNome(), getEmail());
     }
 }

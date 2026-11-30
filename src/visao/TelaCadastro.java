@@ -22,6 +22,7 @@ public class TelaCadastro extends JDialog {
 
     private final SistemaContas contas;
     private final JTextField campoNome = new JTextField(18);
+    private final JTextField campoEmail = new JTextField(18);
     private final JTextField campoLogin = new JTextField(18);
     private final JPasswordField campoSenha = new JPasswordField(18);
     private final JPasswordField campoConfirmar = new JPasswordField(18);
@@ -38,9 +39,10 @@ public class TelaCadastro extends JDialog {
 
         JPanel form = new JPanel(new GridBagLayout());
         Ui.linha(form, 0, "Nome:", campoNome);
-        Ui.linha(form, 1, "Login:", campoLogin);
-        Ui.linha(form, 2, "Senha:", campoSenha);
-        Ui.linha(form, 3, "Confirmar senha:", campoConfirmar);
+        Ui.linha(form, 1, "E-mail:", campoEmail);
+        Ui.linha(form, 2, "Login:", campoLogin);
+        Ui.linha(form, 3, "Senha:", campoSenha);
+        Ui.linha(form, 4, "Confirmar senha:", campoConfirmar);
 
         JLabel regras = new JLabel("<html><i>Login: 3 a 20 letras, números ou _ &nbsp;|&nbsp; Senha: mínimo 4 caracteres</i></html>");
 
@@ -73,7 +75,11 @@ public class TelaCadastro extends JDialog {
             return;
         }
         try {
-            loginCriado = contas.cadastrar(campoNome.getText(), campoLogin.getText(), senha).getLogin();
+            loginCriado = contas.cadastrar(
+                    campoNome.getText(),
+                    campoEmail.getText(),
+                    campoLogin.getText(),
+                    senha).getLogin();
             Ui.aviso(this, "Conta criada! Entre com o login \"" + loginCriado + "\".");
             dispose();
         } catch (DadosInvalidosException | LoginDuplicadoException e) {
