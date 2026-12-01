@@ -46,14 +46,12 @@ Cada professor tem os seus próprios alunos, turmas e frequências.
 1. Clique em um dia no **calendário** (botão "Hoje" volta para a data atual).
 2. Aparece o campo **Turma**: escolha a turma (o "conteúdo da aula" é opcional).
 3. A lista de alunos da turma aparece. Clique em **Presente** para dar presença; clicar de novo desfaz.
-   O botão **Justificar falta** marca a falta como justificada.
 4. Cada clique já é gravado. Em **Finalizar chamada**, quem não recebeu presença fica com **Falta**.
    Existe também **Marcar todos presentes**. Ao abrir de novo o mesmo dia e turma, a chamada volta como foi salva.
 
 ## Regras de frequência
 
-- Status: Presente, Falta, Falta justificada.
-- Falta justificada não conta como falta no cálculo.
+- Status: Presente, Falta
 - Reprovado por falta: mais de 25% de faltas (constante `SistemaMyClass.LIMITE_FALTAS`).
 
 

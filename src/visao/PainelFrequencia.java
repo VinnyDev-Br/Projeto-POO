@@ -38,7 +38,6 @@ public class PainelFrequencia extends PainelBase {
     private static final String PLACEHOLDER = "Selecione a turma...";
     private static final Color COR_PRESENTE = new Color(212, 240, 212);
     private static final Color COR_FALTA = new Color(248, 215, 215);
-    private static final Color COR_JUSTIFICADA = new Color(255, 242, 200);
 
     private final CalendarioPanel calendario = new CalendarioPanel();
     private final JLabel lblDia = new JLabel();
@@ -231,7 +230,7 @@ public class PainelFrequencia extends PainelBase {
         salvarDescricao();
         int[] c = contar();
         Ui.aviso(this, "Chamada de " + dataSelecionada.format(FMT) + " finalizada.\nPresentes: " + c[0]
-                + "   Faltas: " + c[1] + "   Justificadas: " + c[2]);
+                + "   Faltas: " + c[1]);
     }
 
     private void salvarDescricao() {
@@ -248,16 +247,14 @@ public class PainelFrequencia extends PainelBase {
     }
 
     private int[] contar() {
-        int[] c = new int[4];
+        int[] c = new int[3];
         for (LinhaChamada l : linhas) {
             if (l.status == null) {
-                c[3]++;
+                c[2]++;
             } else if (l.status == StatusPresenca.PRESENTE) {
                 c[0]++;
             } else if (l.status == StatusPresenca.FALTA) {
                 c[1]++;
-            } else {
-                c[2]++;
             }
         }
         return c;
