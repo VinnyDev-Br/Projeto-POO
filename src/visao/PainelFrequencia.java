@@ -246,6 +246,7 @@ public class PainelFrequencia extends PainelBase {
         }
     }
 
+    // c[0] = presentes, c[1] = faltas, c[2] = aguardando
     private int[] contar() {
         int[] c = new int[3];
         for (LinhaChamada l : linhas) {
@@ -253,7 +254,7 @@ public class PainelFrequencia extends PainelBase {
                 c[2]++;
             } else if (l.status == StatusPresenca.PRESENTE) {
                 c[0]++;
-            } else if (l.status == StatusPresenca.FALTA) {
+            } else {
                 c[1]++;
             }
         }
@@ -263,7 +264,7 @@ public class PainelFrequencia extends PainelBase {
     private void atualizarResumo() {
         int[] c = contar();
         lblResumo.setText("Presentes: " + c[0] + "   |   Faltas: " + c[1]
-                + "   |   Justificadas: " + c[2] + "   |   Aguardando: " + c[3]);
+                + "   |   Aguardando: " + c[2]);
     }
 
     private class LinhaChamada extends JPanel {
@@ -289,15 +290,12 @@ public class PainelFrequencia extends PainelBase {
             lblStatus.setPreferredSize(new Dimension(130, 24));
             lblStatus.setFont(lblStatus.getFont().deriveFont(Font.BOLD));
             JButton btPresente = new JButton("Presente");
-            JButton btJustificar = new JButton("Justificar falta");
             btPresente.addActionListener(e -> alternar(this, StatusPresenca.PRESENTE));
-            btJustificar.addActionListener(e -> alternar(this, StatusPresenca.JUSTIFICADA));
 
             JPanel direita = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
             direita.setOpaque(false);
             direita.add(lblStatus);
             direita.add(btPresente);
-            direita.add(btJustificar);
 
             add(lblNome, BorderLayout.CENTER);
             add(direita, BorderLayout.EAST);
@@ -310,8 +308,7 @@ public class PainelFrequencia extends PainelBase {
                 setBackground(corPadrao);
             } else {
                 lblStatus.setText(status.toString());
-                setBackground(status == StatusPresenca.PRESENTE ? COR_PRESENTE
-                        : status == StatusPresenca.FALTA ? COR_FALTA : COR_JUSTIFICADA);
+                setBackground(status == StatusPresenca.PRESENTE ? COR_PRESENTE : COR_FALTA);
             }
         }
     }

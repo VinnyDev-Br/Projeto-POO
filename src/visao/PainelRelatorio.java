@@ -88,8 +88,7 @@ public class PainelRelatorio extends PainelBase {
                 a.getNome(),
                 sistema.totalAulas(a, turma),
                 sistema.contar(a, StatusPresenca.PRESENTE, turma),
-                sistema.contar(a, StatusPresenca.FALTA, turma),
-                sistema.contar(a, StatusPresenca.JUSTIFICADA, turma),
+                sistema.contar(a, StatusPresenca.FALTA, turma),         
                 String.format("%.1f%%", sistema.percentualPresenca(a, turma)),
                 sistema.situacao(a, turma)
             });

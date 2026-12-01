@@ -2,7 +2,7 @@ package modelo;
 
 public enum StatusPresenca {
     PRESENTE("Presente"),
-    FALTA("Falta"),
+    FALTA("Falta");
 
     private final String rotulo;
 
