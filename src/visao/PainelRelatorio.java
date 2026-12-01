@@ -26,7 +26,7 @@ public class PainelRelatorio extends PainelBase {
 
     private final JComboBox<Object> comboTurma = new JComboBox<>();
     private final DefaultTableModel modelo = Ui.modeloSomenteLeitura(
-            "Matrícula", "Nome", "Aulas", "Presenças", "Faltas", "Justificadas", "% Presença", "Situação");
+            "Matrícula", "Nome", "Aulas", "Presenças", "Faltas", "% Presença", "Situação");
     private final JTable tabela = new JTable(modelo);
     private boolean atualizando = false;
 
@@ -50,7 +50,7 @@ public class PainelRelatorio extends PainelBase {
         topo.add(btExportar);
 
         JLabel legenda = new JLabel("Reprovado por falta: mais de "
-                + (int) (SistemaMyClass.LIMITE_FALTAS * 100) + "% de faltas (justificadas não contam).");
+                + (int) (SistemaMyClass.LIMITE_FALTAS * 100) + "% de faltas.");
 
         add(topo, BorderLayout.NORTH);
         add(new JScrollPane(tabela), BorderLayout.CENTER);
@@ -88,7 +88,7 @@ public class PainelRelatorio extends PainelBase {
                 a.getNome(),
                 sistema.totalAulas(a, turma),
                 sistema.contar(a, StatusPresenca.PRESENTE, turma),
-                sistema.contar(a, StatusPresenca.FALTA, turma),         
+                sistema.contar(a, StatusPresenca.FALTA, turma),
                 String.format("%.1f%%", sistema.percentualPresenca(a, turma)),
                 sistema.situacao(a, turma)
             });
